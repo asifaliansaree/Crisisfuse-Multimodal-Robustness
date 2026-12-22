@@ -1,0 +1,17 @@
+{
+  "device": "mps",
+  "text": {
+    "items": 16058,
+    "seconds": 33.1443087079997,
+    "dim": 768
+  },
+  "image": {
+    "items": 18082,
+    "seconds": 348.57998041599967,
+    "dim": 768,
+    "note": "includes decoding, resizing and the HSV histogram"
+  },
+  "text_mpnet_cache_MB": 50.486846,
+  "image_dinov2_cache_MB": 56.994958,
+  "image_hsv_cache_MB": 4.918798
+}

@@ -82,7 +82,7 @@ ax.set_title("Test performance of every configuration")
 save(fig, "03_model_comparison")
 
 # 4. Paired differences
-c = cmp[cmp.a != "I1"].iloc[::-1]
+c = cmp[cmp.a != "I1"].drop_duplicates(["a", "b"]).iloc[::-1]
 fig, ax = plt.subplots(figsize=(8, 5))
 for i, r in enumerate(c.itertuples()):
     col = INK if r.confirmatory else "#9c9c9c"

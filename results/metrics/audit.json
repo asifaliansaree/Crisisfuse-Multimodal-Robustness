@@ -1,0 +1,112 @@
+{
+  "rows": 18082,
+  "unique_tweets": 16058,
+  "unique_images": 18082,
+  "events": 7,
+  "tweets_with_multiple_images": 1145,
+  "rows_without_split": 0,
+  "text_label": {
+    "informative": 12855,
+    "not_informative": 5227
+  },
+  "image_label": {
+    "informative": 9374,
+    "not_informative": 8708
+  },
+  "agreed_rows": 12743,
+  "agreed_tweets": 11404,
+  "agreed_label": {
+    "informative": 8445,
+    "not_informative": 4298
+  },
+  "text_yes_image_no": 4410,
+  "text_no_image_yes": 929,
+  "or_target_positive_rate": 0.7623050547505806,
+  "agreed_by_split": {
+    "dev": {
+      "informative": 1056,
+      "not_informative": 517
+    },
+    "test": {
+      "informative": 1030,
+      "not_informative": 504
+    },
+    "train": {
+      "informative": 6359,
+      "not_informative": 3277
+    }
+  },
+  "agreed_by_event": {
+    "california_wildfires": {
+      "informative": 923,
+      "not_informative": 282
+    },
+    "hurricane_harvey": {
+      "informative": 2258,
+      "not_informative": 906
+    },
+    "hurricane_irma": {
+      "informative": 2018,
+      "not_informative": 766
+    },
+    "hurricane_maria": {
+      "informative": 1813,
+      "not_informative": 1295
+    },
+    "iraq_iran_earthquake": {
+      "informative": 398,
+      "not_informative": 102
+    },
+    "mexico_earthquake": {
+      "informative": 806,
+      "not_informative": 315
+    },
+    "srilanka_floods": {
+      "not_informative": 632,
+      "informative": 229
+    }
+  },
+  "rows_by_split": {
+    "train": 13608,
+    "test": 2237,
+    "dev": 2237
+  },
+  "json_label_on_disagreements": {
+    "rows": 5338,
+    "matches_text": 0.4941925814911952,
+    "matches_image": 0.5058074185088048
+  },
+  "json_label_on_agreements_matches": 0.9982735619555835,
+  "tweet_overlap": {
+    "train-dev": 0,
+    "train-test": 0,
+    "dev-test": 0
+  },
+  "empty_clean_text": 0,
+  "mojibake_tweets": 784,
+  "nan_in_model_fields": 0,
+  "test_tweets_near_duplicate_text_in_train": {
+    ">=0.7": 10,
+    ">=0.8": 2,
+    ">=0.9": 1
+  },
+  "image_status": {
+    "ok": 18082
+  },
+  "median_image_size": [
+    900,
+    636
+  ],
+  "near_duplicate_images_phash_le_4": {
+    "dev": {
+      "rows": 1573,
+      "near_duplicate_image_in_train": 130,
+      "of_which_same_label": 124
+    },
+    "test": {
+      "rows": 1534,
+      "near_duplicate_image_in_train": 116,
+      "of_which_same_label": 111
+    }
+  }
+}
