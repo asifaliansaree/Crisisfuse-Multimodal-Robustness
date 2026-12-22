@@ -60,6 +60,8 @@ ev = {"srilanka_floods": "Sri Lanka Floods", "iraq_iran_earthquake": "Iraq-Iran 
 unseen = table(["Held-out disaster", "Posts", "Text", "Image", "Late fusion", "Gain over better single model, points [95% CI]"],
                [[ev.get(r.event, r.event.replace("_", " ").title()), f"{r.n:,}", f"{r.T1:.3f}", f"{r.I1:.3f}", f"{r.L1:.3f}",
                  f"{100 * r.gain:+.1f} [{100 * r.ci_low:+.1f}, {100 * r.ci_high:+.1f}]"] for r in L[L.fusion == "L1"].itertuples()])
+F = pd.read_csv(ROOT / "results/final_comparison_table.csv", keep_default_na=False, dtype=str)
+final = table(["Configuration", "Method", "Macro-F1", "Accuracy", "Features", "Time", "Power"], F.iloc[:, [0, 1, 2, 3, 7, 8, 9]].values.tolist())
 ofl = lambda k: f"{100 * R.accuracy[k]:.1f}"  # noqa: E731
 late_time = sec["L1"]
 
@@ -84,7 +86,7 @@ code,pre{font-family:Menlo,monospace;font-size:8.6pt}pre{background:#f4f4f4;padd
 BODY = f"""
 <h1>When is a second modality worth it?</h1>
 <p class="sub">CrisisFuse: combining text and images to triage disaster tweets. Complete project report and presenter's guide.<br>
-Asif Ali Ansaree · DS311 Data Mining, Complex Engineering Activity · NUST SEECS · December 2026</p>
+Asif Ali Ansaree, Ali Ahmad, Huzaifa<br>DS311 Data Mining, Complex Engineering Activity · NUST SEECS · December 2026</p>
 
 <h2 style="margin-top:0">1. Summary</h2>
 <p>During a disaster, people post thousands of tweets with photos. This project builds a system that decides whether each post is <b>informative</b> for responders, and asks an engineering question:
@@ -167,6 +169,9 @@ is it worth processing the image as well as the text?</p>
 {table(["Test", "Macro-F1", "Meaning"], [["Real images", f"{R.macro_f1['E1']:.3f}", "Normal early fusion"],
  ["Images shuffled, model retrained", f"{S['shuffle']['retrained']['macro_f1_mean']:.3f}", "The gain disappears, so it came from real image information"],
  ["Image from another post of the same class", f"{S['shuffle']['test_only_same_class']['macro_f1_mean']:.3f}", "The exact text-image match does not matter. The model adds up two separate pieces of evidence"]])}
+
+<h3>Final comparison table</h3>{final}
+<p>Time is seconds per 1,000 posts. The missing-modality rows were timed on mains power and the others on battery, where the same laptop is slower, so compare times only within one group.</p>
 
 <h2>8. Cost, new disasters and limitations</h2>
 {fig("08_cost", "Figure 6. Each step to the right is ten times slower. Measured on an Apple M1 Pro on battery power, 500 posts, three runs.", 72)}

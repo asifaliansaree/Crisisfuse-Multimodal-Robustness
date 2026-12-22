@@ -1,0 +1,13 @@
+Configuration,Method,Test macro-F1,Accuracy,"Recall, informative","Recall, not informative",Points lost vs full input,Feature dimension,"Execution time (s per 1,000 posts)",Power
+Unimodal: text,MPNet + logistic regression,0.842,0.858,0.874,0.825,,768,2.3,battery
+Unimodal: image,DINOv2 + logistic regression,0.866,0.879,0.883,0.871,,768,17.9,battery
+Multimodal: early fusion,Join features + logistic regression,0.901,0.914,0.947,0.847,,"1,536",21.1,battery
+Multimodal: late fusion,"Weighted average, text weight 0.45",0.905,0.915,0.923,0.899,,768 + 768,20.9,battery
+Multimodal: modality dropout,Early fusion trained with hidden inputs,0.898,0.908,0.910,0.905,,"1,538",21.4,battery
+Multimodal: cascade,"Text first, image only if unsure",0.903,0.913,0.920,0.899,,768 + 768,12.5,battery
+Missing modality: no images,"Early fusion, mean fill",0.803,0.846,0.979,0.575,9.8,"1,536",2.0,mains
+Missing modality: no images,"Late fusion, fallback",0.842,0.858,0.874,0.825,6.3,768,2.0,mains
+Missing modality: no images,Modality dropout,0.839,0.859,0.897,0.780,5.9,"1,538",2.0,mains
+Missing modality: no text,"Early fusion, mean fill",0.849,0.873,0.946,0.724,5.2,"1,536",15.0,mains
+Missing modality: no text,"Late fusion, fallback",0.866,0.879,0.883,0.871,3.9,768,15.0,mains
+Missing modality: no text,Modality dropout,0.863,0.876,0.882,0.865,3.5,"1,538",15.0,mains

@@ -14,6 +14,7 @@
 | Cascade; PCA-128 and PCA-768; small neural network | [COMPLETED AND VERIFIED] |
 | Grouped cross-validation, unseen-event test, either-one target | [COMPLETED AND VERIFIED] |
 | Cost benchmark | [COMPLETED AND VERIFIED], on battery power, 500 posts x 3 runs |
+| Execution time with a missing modality | [COMPLETED AND VERIFIED], on mains power, 500 posts x 3 runs |
 | Figures, results report, three executed notebooks | [COMPLETED AND VERIFIED] |
 | Detailed project report (PDF) | [COMPLETED AND VERIFIED] |
 | Automated tests | [COMPLETED AND VERIFIED] |
@@ -36,6 +37,6 @@ Upload everything git tracks (`git ls-files`). `.gitignore` already leaves out `
 ## Still to do by the team
 
 - [ ] Confirm that the instructor has approved CrisisMMD
-- [x] Add the author's name to `README.md` and slide 1
+- [x] Add the authors' names to `README.md` and slide 1
 - [ ] Rehearse the talk and the demo on the presentation laptop
 - [x] Create the GitHub repository and push

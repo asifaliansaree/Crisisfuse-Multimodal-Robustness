@@ -3,7 +3,7 @@
 **When is a second modality worth it?** Cost-aware and missing-modality-robust fusion of text and images for disaster-tweet triage.
 
 DS311 Data Mining, Complex Engineering Activity, NUST SEECS, Fall 2026.
-Author: Asif Ali Ansaree
+Authors: Asif Ali Ansaree, Ali Ahmad, Huzaifa
 
 **Start here:** [full project report (PDF)](docs/CrisisFuse_Project_Report.pdf)
 
@@ -22,7 +22,7 @@ Author: Asif Ali Ansaree
 | Modality dropout | 0.898 [0.882, 0.914] | 1,538 | 21.4 |
 | Cascade | 0.903 [0.886, 0.918] | 768 + 768 | 12.5 |
 
-Timed on an Apple M1 Pro GPU on battery power. Full tables, including the comparison table the brief requires: [results/RESULTS.md](results/RESULTS.md).
+Timed on an Apple M1 Pro GPU on battery power. The final comparison table, including the missing-modality configurations, is in [results/RESULTS.md](results/RESULTS.md) and [results/final_comparison_table.csv](results/final_comparison_table.csv).
 
 ![Model comparison](results/figures/03_model_comparison.png)
 
@@ -69,13 +69,16 @@ python3 -m venv .venv
 | 3 | `scripts/extract_embeddings.py` | `data/cache/*.npz` |
 | 4 | `scripts/run_experiments.py` | Main tables and predictions |
 | 5 | `scripts/run_extensions.py cv`, `loeo`, `or_target`, `nonlinear` | Supporting tables |
-| 6 | `scripts/error_analysis.py`, `scripts/benchmark_cost.py` | Error analysis, timings |
+| 6 | `scripts/error_analysis.py`, `scripts/benchmark_cost.py`, `scripts/benchmark_missing.py` | Error analysis, timings |
 | 7 | `scripts/make_figures.py`, `scripts/make_report.py` | Figures, `RESULTS.md` |
 | 8 | `scripts/build_notebooks.py` | Three executed notebooks |
+| 9 | `scripts/build_slides.py`, `scripts/build_report_pdf.py` | Slides and PDF report (the PDF needs Google Chrome) |
+
+To run the steps one at a time, use `.venv/bin/python <script>` in this order. On Windows, use `.venv\Scripts\python` and `.venv\Scripts\pip`; we have only tested on a Mac.
 
 **Demo:** `.venv/bin/python scripts/demo.py --image-id 909437299640778752_0`
 
-**Tests:** `.venv/bin/python -m pytest -q`
+**Tests:** `.venv/bin/python -m pytest -q` (tests that need the dataset are skipped until it is downloaded)
 
 ## Data
 
@@ -83,9 +86,17 @@ python3 -m venv .venv
 
 **Warning for anyone reusing this dataset:** the `label` field in the Hugging Face JSON files matches the text label 49% of the time and the image label 51% of the time when the two disagree. We take labels from the per-event files. Details: [data/README.md](data/README.md).
 
-## Documents
+## What is in this folder
 
-[Methodology](docs/methodology.md) · [Limitations](docs/limitations.md) · [Viva guide](docs/viva_preparation.md) · [Presentation script](docs/presentation.md) · [Demo script](docs/demo_script.md) · [Status](docs/STATUS.md)
+| Required item | Where |
+|---|---|
+| Code | `src/crisisfuse/` (library), `scripts/` (experiments), `notebooks/` (three executed notebooks), `tests/` |
+| Dataset source and instructions | The Data section above and [data/README.md](data/README.md) |
+| Documentation | This README, [project report (PDF)](docs/CrisisFuse_Project_Report.pdf), [methodology](docs/methodology.md), [limitations](docs/limitations.md) |
+| Generated results | [Final comparison table](results/final_comparison_table.csv), [all results](results/RESULTS.md), `results/figures/`, `results/tables/` |
+| Slides | [docs/CrisisFuse_slides.pptx](docs/CrisisFuse_slides.pptx) |
+
+Also included: [viva guide](docs/viva_preparation.md), [presentation script](docs/presentation.md), [demo script](docs/demo_script.md), [status](docs/STATUS.md).
 
 ## Ethics
 

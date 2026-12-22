@@ -1,11 +1,13 @@
 import pytest
 
-from crisisfuse.data import FORBIDDEN_FEATURES, LABELS, load_dataset, load_split_membership
+from crisisfuse.data import FORBIDDEN_FEATURES, LABELS, RAW, load_dataset, load_split_membership
 from crisisfuse.preprocessing import clean_text
 
 
 @pytest.fixture(scope="module")
 def df():
+    if not any(RAW.rglob("*.tsv")):
+        pytest.skip("dataset not downloaded")
     return load_dataset()
 
 

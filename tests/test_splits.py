@@ -1,12 +1,13 @@
 import numpy as np
 import pytest
 
-from crisisfuse.data import CACHE, load_dataset
+from crisisfuse.data import CACHE, RAW, load_dataset
 from crisisfuse.features import Split, duplicate_groups, load_table, lookup
 
 cached = pytest.mark.skipif(not (CACHE / "image_dinov2.npz").exists(), reason="embeddings not extracted")
 
 
+@pytest.mark.skipif(not any(RAW.rglob("*.tsv")), reason="dataset not downloaded")
 def test_every_row_has_one_split_and_no_tweet_crosses():
     df = load_dataset()
     assert df.split.notna().all()

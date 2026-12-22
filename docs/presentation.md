@@ -1,16 +1,16 @@
 # Presentation script
 
-Ten slides, about 7.7 minutes plus a 90-second demo. The limit is 10 minutes, so rehearse with a timer. The deck is [CrisisFuse_slides.pptx](CrisisFuse_slides.pptx), with the same words in the speaker notes.
+Ten slides, about 7.8 minutes plus a 90-second demo. The limit is 10 minutes, so rehearse with a timer. The deck is [CrisisFuse_slides.pptx](CrisisFuse_slides.pptx), with the same words in the speaker notes.
 
-## Slide 1. When is a second modality worth it? (0.4 min)
+## Slide 1. When is a second modality worth it? (0.5 min)
 
 - CrisisFuse: text and image fusion for disaster-tweet triage
 - DS311 Data Mining, Complex Engineering Activity
-- Asif Ali Ansaree
+- Asif Ali Ansaree, Ali Ahmad, Huzaifa
 
 **Visual:** None, text only
 
-**Say:** Good morning. I am Asif Ali Ansaree. This project asks a simple engineering question: if you already have the text of a disaster tweet, is it worth processing the picture as well?
+**Say:** Good morning. We are Asif Ali Ansaree, Ali Ahmad and Huzaifa. Our project asks a simple engineering question: if you already have the text of a disaster tweet, is it worth processing the picture as well?
 
 ## Slide 2. Responders cannot read every post (0.5 min)
 
