@@ -24,6 +24,10 @@ plt.rcParams.update({"font.size": 10, "font.family": ["Helvetica", "Arial", "Dej
                      "savefig.dpi": 180, "savefig.bbox": "tight", "axes.axisbelow": True})
 
 
+def event_name(k):
+    return {"srilanka_floods": "Sri Lanka Floods", "iraq_iran_earthquake": "Iraq-Iran Earthquake"}.get(k, k.replace("_", " ").title())
+
+
 def save(fig, name):
     fig.savefig(F / f"{name}.png")
     plt.close(fig)
@@ -53,7 +57,7 @@ save(fig, "01_label_agreement")
 e = pd.DataFrame(a["agreed_by_event"]).T.fillna(0)
 e = e.loc[e.sum(axis=1).sort_values().index]
 fig, ax = plt.subplots(figsize=(7.5, 3.6))
-y = [k.replace("_", " ").title() for k in e.index]
+y = [event_name(k) for k in e.index]
 ax.barh(y, e.informative, color=BLUE, height=.62, label="Informative", edgecolor="white", linewidth=2)
 ax.barh(y, e.not_informative, left=e.informative, color=YELLOW, height=.62, label="Not informative", edgecolor="white", linewidth=2)
 for i, (inf, tot) in enumerate(zip(e.informative, e.sum(axis=1))):
@@ -92,7 +96,7 @@ ax.axvline(0, color=SOFT, lw=1)
 ax.axvline(1, color=ORANGE, lw=1.5, ls="--")
 ax.text(1, len(c) - .35, " +1.0 point rule", color=SOFT, fontsize=9)
 ax.set_yticks(range(len(c)), [f"{NAME[r.a]} − {NAME[r.b]}" for r in c.itertuples()])
-ax.set_xlabel("Difference in test macro-F1, points (95% interval). Black: pre-registered. Grey: exploratory.")
+ax.set_xlabel("Difference in test macro-F1, points (95% interval). Black: fixed in advance. Grey: exploratory.")
 ax.grid(axis="x", color=GRID)
 ax.set_title("Paired differences between models", pad=18)
 save(fig, "04_paired_differences")
@@ -149,7 +153,7 @@ save(fig, "07_missing_modality")
 if (M / "cost.json").exists():
     s = json.loads((M / "cost.json").read_text())["seconds_per_1000"]
     fig, ax = plt.subplots(figsize=(7.5, 4.4))
-    off = {"T0": (8, -3), "T1": (8, -3), "I1": (-8, -14), "E1": (8, 6), "L1": (8, -4), "D1": (8, -14), "K1": (-8, 8)}
+    off = {"T0": (8, -3), "T1": (8, -3), "I1": (-8, -14), "E1": (10, -3), "L1": (10, 9), "D1": (10, -15), "K1": (-8, 8)}
     for k, v in s.items():
         ax.plot(v["median"], res.macro_f1[k], "o", color=COLOR.get(k, AQUA), ms=9, mec="white", mew=1.5)
         ax.annotate(NAME[k], (v["median"], res.macro_f1[k]), xytext=off[k], textcoords="offset points", fontsize=9,
@@ -157,7 +161,8 @@ if (M / "cost.json").exists():
     ax.set_xscale("log")
     ax.set_xlabel("Seconds per 1,000 posts, end to end (log scale)")
     ax.set_ylabel("Test macro-F1")
-    ax.margins(x=.2, y=.15)
+    ax.set_xlim(.02, 130)
+    ax.margins(y=.15)
     ax.grid(color=GRID)
     ax.set_title("Cost against performance")
     save(fig, "08_cost")
@@ -167,9 +172,9 @@ if (T / "loeo.csv").exists():
     q = pd.read_csv(T / "loeo.csv")
     q = q[q.fusion == "L1"].sort_values("n")
     fig, ax = plt.subplots(figsize=(8, 4))
-    for k, col, mk in (("T1", BLUE, "o"), ("I1", ORANGE, "s"), ("L1", AQUA, "^")):
-        ax.plot(q[k], range(len(q)), mk, color=col, ms=9, mec="white", mew=1.5, label=NAME[k])
-    ax.set_yticks(range(len(q)), [f"{r.event.replace('_', ' ').title()} (n={r.n:,})" for r in q.itertuples()])
+    for k, col, mk, dy in (("T1", BLUE, "o", .16), ("I1", ORANGE, "s", -.16), ("L1", AQUA, "^", 0)):
+        ax.plot(q[k], np.arange(len(q)) + dy, mk, color=col, ms=9, mec="white", mew=1.5, label=NAME[k])
+    ax.set_yticks(range(len(q)), [f"{event_name(r.event)} (n={r.n:,})" for r in q.itertuples()])
     ax.grid(axis="x", color=GRID)
     ax.set_xlabel("Macro-F1 on the held-out event")
     ax.legend(frameon=False, ncols=3, loc="lower left", bbox_to_anchor=(0, 1.08))

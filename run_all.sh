@@ -12,4 +12,7 @@ for part in cv loeo or_target nonlinear; do $PY scripts/run_extensions.py "$part
 $PY scripts/error_analysis.py
 $PY scripts/benchmark_cost.py
 $PY scripts/make_figures.py
+$PY scripts/make_report.py
+$PY scripts/build_notebooks.py
+$PY scripts/build_slides.py
 $PY -m pytest -q
