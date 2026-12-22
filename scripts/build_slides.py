@@ -14,8 +14,8 @@ INK, SOFT, BLUE, ORANGE, AQUA = (RGBColor.from_string(c) for c in ("191919", "66
 
 # title, minutes, bullets, visual (figure name, "table", "flow" or None), what to say
 SLIDES = [
-    ("When is a second modality worth it?", 0.5, ["CrisisFuse: text and image fusion for disaster-tweet triage", "DS311 Data Mining, Complex Engineering Activity", "[Names and registration numbers]"], None,
-     "Good morning. We are [names]. Our project asks a simple engineering question: if you already have the text of a disaster tweet, is it worth processing the picture as well?"),
+    ("When is a second modality worth it?", 0.5, ["CrisisFuse: text and image fusion for disaster-tweet triage", "DS311 Data Mining, Complex Engineering Activity", "Asif Ali Ansaree"], None,
+     "Good morning. I am Asif Ali Ansaree. This project asks a simple engineering question: if you already have the text of a disaster tweet, is it worth processing the picture as well?"),
     ("Responders cannot read every post", 0.75, ["Goal: flag posts that are informative for disaster response", "Images may help, but they cost time and bandwidth", "They may also be missing when networks fail", "So we measure accuracy, robustness and cost together"], None,
      "In a disaster, thousands of posts arrive with photos. We classify each as informative or not informative. Images can help, but they need a heavier model, and they may not load at all. So accuracy alone cannot answer our question."),
     ("Text and image labels often disagree", 1.25, ["18,082 pairs, 16,058 tweets, 7 disasters", "We use the 70.5% where labels agree", "The generic label field is unreliable, so we rebuilt it", "No tweet appears in both train and test"], "01_label_agreement",

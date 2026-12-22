@@ -35,6 +35,6 @@ Upload everything git tracks (`git ls-files`). `.gitignore` already leaves out `
 ## Still to do by the team
 
 - [ ] Confirm that the instructor has approved CrisisMMD
-- [ ] Add names and registration numbers to `README.md` and slide 1
+- [x] Add the author's name to `README.md` and slide 1
 - [ ] Rehearse the talk and the demo on the presentation laptop
-- [ ] Create the GitHub repository and push
+- [x] Create the GitHub repository and push

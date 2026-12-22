@@ -3,7 +3,7 @@
 **When is a second modality worth it?** Cost-aware and missing-modality-robust fusion of text and images for disaster-tweet triage.
 
 DS311 Data Mining, Complex Engineering Activity, NUST SEECS, Fall 2026.
-Authors: [add names and registration numbers]
+Author: Asif Ali Ansaree
 
 ## Answer
 

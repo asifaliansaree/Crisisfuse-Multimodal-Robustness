@@ -6,11 +6,11 @@ Ten slides, about 7.7 minutes plus a 90-second demo. The limit is 10 minutes, so
 
 - CrisisFuse: text and image fusion for disaster-tweet triage
 - DS311 Data Mining, Complex Engineering Activity
-- [Names and registration numbers]
+- Asif Ali Ansaree
 
 **Visual:** None, text only
 
-**Say:** Good morning. We are [names]. Our project asks a simple engineering question: if you already have the text of a disaster tweet, is it worth processing the picture as well?
+**Say:** Good morning. I am Asif Ali Ansaree. This project asks a simple engineering question: if you already have the text of a disaster tweet, is it worth processing the picture as well?
 
 ## Slide 2. Responders cannot read every post (0.5 min)
 
