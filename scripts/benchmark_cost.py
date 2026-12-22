@@ -1,10 +1,11 @@
-"""End-to-end inference time per 1,000 test posts: read, preprocess, encode, classify.
+"""End-to-end inference time: read, preprocess, encode, classify.
 
-One warm-up, then the median of five timed runs. Run it with nothing else using the machine.
+Times 500 test posts and reports seconds per 1,000. One warm-up, then the median of three runs. Run it with nothing else using the machine.
 """
 import json
 import pickle
 import statistics as st
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -20,7 +21,7 @@ from crisisfuse.fusion import concat, late  # noqa: E402
 from crisisfuse.models import make_lr, proba  # noqa: E402
 from crisisfuse.preprocessing import clean_text, load_image  # noqa: E402
 
-N, REPEATS = 1000, 5
+N, REPEATS = 500, 3
 d = load_table()
 tr = d[d.agreed & (d.split == "train")]
 d = d[d.agreed & (d.split == "test")].sample(N, random_state=42)
@@ -71,9 +72,21 @@ def timed(f, k=REPEATS):
     return {"median": st.median(r), "min": min(r), "max": max(r)}
 
 
-out = {"device": DEVICE, "posts": N, "repeats": REPEATS, "seconds_per_1000": {}}
+def per_1000(t):
+    return {k: v * 1000 / N for k, v in t.items()}
+
+
+def power():
+    try:
+        s = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=5).stdout
+        return "battery" if "Battery Power" in s else "mains"
+    except OSError:
+        return "unknown"
+
+
+out = {"device": DEVICE, "power": power(), "posts": N, "repeats": REPEATS, "seconds_per_1000": {}}
 for k, f in jobs.items():
-    out["seconds_per_1000"][k] = timed(f)
+    out["seconds_per_1000"][k] = per_1000(timed(f))
     print(k, out["seconds_per_1000"][k], flush=True)
 
 from crisisfuse.features import Split  # noqa: E402

@@ -9,6 +9,7 @@ $PY scripts/audit_dataset.py
 $PY scripts/extract_embeddings.py
 $PY scripts/run_experiments.py
 for part in cv loeo or_target nonlinear; do $PY scripts/run_extensions.py "$part"; done
+$PY scripts/error_analysis.py
 $PY scripts/benchmark_cost.py
 $PY scripts/make_figures.py
 $PY -m pytest -q

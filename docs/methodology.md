@@ -10,7 +10,7 @@ Rows that disagree are excluded, counted, and studied in a sensitivity run with 
 
 - The official train, dev and test partitions are kept. No tweet appears in more than one, which a test checks.
 - **Train** fits models. **Dev** chooses every setting. **Test** is scored after all choices are fixed.
-- Grouped 5-fold cross-validation runs *inside the training partition only*, grouped by tweet, with settings already chosen on dev.
+- Grouped 5-fold cross-validation runs *inside the training partition only*, keeping tweets and near-duplicate images (perceptual hash distance of 4 or less) in one fold, with settings already chosen on dev.
 - The unseen-event experiment is separate. The held-out event is removed from both training and tuning. It uses rows from all three partitions, so it is not comparable with the official test score.
 
 ## Preprocessing
@@ -78,4 +78,4 @@ No row ever keeps an image from its own tweet.
 
 ## Cost
 
-End-to-end time covers reading, preprocessing, encoding and classifying 1,000 test posts, with one warm-up and the median of five runs. Early and late fusion pay for both encoders.
+End-to-end time covers reading, preprocessing, encoding and classifying 500 test posts, scaled to 1,000, with one warm-up and the median of three runs. Early and late fusion pay for both encoders.

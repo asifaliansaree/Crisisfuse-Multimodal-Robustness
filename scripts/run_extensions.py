@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from crisisfuse.data import CFG, RESULTS  # noqa: E402
 from crisisfuse.evaluation import bootstrap_macro_f1, compare, macro_f1  # noqa: E402
-from crisisfuse.features import Split, load_table  # noqa: E402
+from crisisfuse.features import Split, duplicate_groups, load_table  # noqa: E402
 from crisisfuse.fusion import concat, late, tune_late_weight  # noqa: E402
 from crisisfuse.models import make_lr, proba, tune_lr  # noqa: E402
 
@@ -43,8 +43,10 @@ def diffs(y, p, groups):
 
 
 def cv(d):
-    """Grouped 5-fold CV inside the official training partition, with dev-chosen settings."""
+    """Tweet- and near-duplicate-grouped 5-fold CV inside the official training partition, with dev-chosen settings."""
     s = Split(d[d.agreed & (d.split == "train")])
+    s.groups = duplicate_groups(s.d)  # stricter than tweet_id: near-duplicate images stay in one fold
+    print("groups", len(set(s.groups)), "largest", np.bincount(s.groups).max(), "tweets", s.d.tweet_id.nunique())
     info = pd.read_csv(RESULTS / "tables/main_results.csv").set_index("id").params.map(json.loads)
     w, oof, fold = info["L1"]["w_text"], {k: np.zeros(len(s)) for k in ("T1", "I1", "E1")}, np.zeros(len(s), int)
     for f, (a, b) in enumerate(StratifiedGroupKFold(CFG["cv_folds"], shuffle=True, random_state=SEED).split(s.T, s.y, s.groups)):

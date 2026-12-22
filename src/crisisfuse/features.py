@@ -35,3 +35,15 @@ class Split:
 
     def __len__(self):
         return len(self.y)
+
+
+def duplicate_groups(d, max_distance=4):
+    """Group rows that share a tweet or a near-duplicate image (perceptual hash distance <= 4)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    bits = np.array([[(int(h, 16) >> k) & 1 for k in range(64)] for h in d.phash], dtype=np.float32)
+    a, b = np.nonzero(bits @ (1 - bits).T + (1 - bits) @ bits.T <= max_distance)
+    code = d.tweet_id.astype("category").cat.codes.to_numpy()
+    first = pd.Series(np.arange(len(d))).groupby(code).transform("first").to_numpy()
+    a, b = np.r_[a, np.arange(len(d))], np.r_[b, first]
+    return connected_components(coo_matrix((np.ones(len(a)), (a, b)), shape=(len(d),) * 2), directed=False)[1]

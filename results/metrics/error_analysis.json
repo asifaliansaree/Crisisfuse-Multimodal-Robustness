@@ -1,0 +1,32 @@
+{
+  "event": "california_wildfires",
+  "T": {
+    "macro_f1": 0.5259370719890485,
+    "roc_auc": 0.7792005716788456,
+    "recall_inf": 0.41495124593716143,
+    "recall_not": 0.9113475177304965,
+    "mean_probability_informative": 0.445395827293396,
+    "macro_f1_at_oracle_threshold": 0.6873930365631236
+  },
+  "I": {
+    "macro_f1": 0.8179382712531977,
+    "roc_auc": 0.9260063929677353,
+    "recall_inf": 0.8515709642470206,
+    "recall_not": 0.8652482269503546,
+    "mean_probability_informative": 0.7684947848320007,
+    "macro_f1_at_oracle_threshold": 0.8430237231385831
+  },
+  "share_of_tweets_mentioning_fire": {
+    "wildfires": 0.9510373443983402,
+    "other_events_informative": 0.0061153948417973945,
+    "other_events_not_informative": 0.00398406374501992
+  },
+  "test_outcomes": {
+    "both_right": 1187,
+    "only_text_right": 129,
+    "only_image_right": 161,
+    "both_wrong": 57,
+    "late_fusion_right_when_only_text_right": 87,
+    "late_fusion_right_when_only_image_right": 130
+  }
+}
