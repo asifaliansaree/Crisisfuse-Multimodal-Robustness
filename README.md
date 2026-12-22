@@ -5,6 +5,8 @@
 DS311 Data Mining, Complex Engineering Activity, NUST SEECS, Fall 2026.
 Author: Asif Ali Ansaree
 
+**Start here:** [full project report (PDF)](docs/CrisisFuse_Project_Report.pdf)
+
 ## Answer
 
 **Yes, on this data.** Combining text and image raises test macro-F1 from 0.866 (image only, the better single modality) to 0.905. We recommend **late fusion with a fallback**, which keeps working when one input is missing. A **cascade** gives nearly the same score in about 40% less time. The main warning: on a type of disaster absent from training, fusion can be worse than one modality.

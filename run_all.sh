@@ -15,4 +15,5 @@ $PY scripts/make_figures.py
 $PY scripts/make_report.py
 $PY scripts/build_notebooks.py
 $PY scripts/build_slides.py
+$PY scripts/build_report_pdf.py || echo 'PDF report skipped: Google Chrome not found'
 $PY -m pytest -q

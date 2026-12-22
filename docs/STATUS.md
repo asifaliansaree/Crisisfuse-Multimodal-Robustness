@@ -15,6 +15,7 @@
 | Grouped cross-validation, unseen-event test, either-one target | [COMPLETED AND VERIFIED] |
 | Cost benchmark | [COMPLETED AND VERIFIED], on battery power, 500 posts x 3 runs |
 | Figures, results report, three executed notebooks | [COMPLETED AND VERIFIED] |
+| Detailed project report (PDF) | [COMPLETED AND VERIFIED] |
 | Automated tests | [COMPLETED AND VERIFIED] |
 | Full `run_all.sh` in one go, including a fresh download | [IMPLEMENTED BUT NOT EXECUTED] as a single command; every step was run separately |
 | Running on Windows, Linux, Colab or Kaggle | [NOT COMPLETED] |
